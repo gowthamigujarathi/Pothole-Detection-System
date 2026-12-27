@@ -1,120 +1,130 @@
-#  Pothole Detection using YOLOv8
+# Pothole Detection System using YOLOv8
 
-This repository contains a **trained YOLOv8 object detection model** along with a **simple inference script** to detect potholes in road images.
+An automated pothole detection system built using **YOLOv8, Python, and OpenCV** to identify potholes in road images. The project uses a fine-tuned deep learning model and provides an application for image-based pothole detection.
 
-The project is designed to demonstrate **end-to-end pothole detection**, from a trained deep learning model to practical image-based inference. It serves as a strong foundation for future extensions such as **mobile camera detection, web deployment, GPS-based mapping, and smart road monitoring systems**.
+## Project Overview
 
----
+- Detect potholes in road images using YOLOv8.
+- Fine-tune a pre-trained YOLOv8 model on a custom pothole dataset.
+- Perform object detection with bounding boxes and confidence scores.
+- Provide an application for uploading images and viewing detection results.
+- Display the number of detected potholes and save processed images.
 
-##  Project Overview
+## Tech Stack
 
-- Detect potholes in road images using **YOLOv8**
-- Run offline inference on a single image
-- Visualize detections with bounding boxes and confidence scores
-- Lightweight and easy to test
-- Suitable for research, learning, and future deployment
+- **Language:** Python
+- **Deep Learning:** YOLOv8
+- **Framework:** PyTorch, Ultralytics
+- **Image Processing:** OpenCV
+- **Web Application:** Streamlit (if used in app.py)
 
----
+## Dataset
 
-##  Model Overview
+- **Dataset Name:** Pothole Detection
+- **Source:** Kaggle
+- **Images:** Road images containing potholes
+- **Annotations:** Original annotation files converted into YOLO format for model training (if applicable).
+- **Purpose:** Used for fine-tuning the pre-trained YOLOv8 model.
 
-- **Model Architecture:** YOLOv8  
-- **Task:** Object Detection  
-- **Detected Class:** Pothole  
-- **Framework:** Ultralytics YOLO  
-- **Input:** Road images  
-- **Output:** Bounding boxes with confidence scores  
-- **Model File:** `best.pt`  
+The dataset is not included in this repository due to its size.
 
----
+## Model Training
 
-##  Training Details
+- **Base Model:** Pre-trained YOLOv8
+- **Training Approach:** Transfer Learning / Fine-tuning
+- **Task:** Object Detection
+- **Number of Classes:** 1 (Pothole)
+- **Model Weights:** best.pt
 
-- **Base Model:** YOLOv8 (pretrained on COCO)
-- **Training Type:** Transfer Learning
-- **Dataset Format:** YOLO (images + labels)
-- **Number of Classes:** 1 (`pothole`)
-- **Training Environment:** Google Colab (GPU)
-- **Training Strategy:**
-  - Data augmentation enabled
-  - Mosaic and MixUp augmentation
-  - HSV color augmentation
-  - Horizontal flipping
-  - Scaling and translation
-  - Trained for multiple epochs to ensure convergence
+The model was fine-tuned using a custom pothole dataset to improve its ability to identify potholes in road images.
 
----
+## Model Performance
 
-##  Model Performance
+The model was evaluated on a validation dataset.
 
-The model was evaluated on a validation dataset with the following results:
+| Metric | Score |
+|---|---:|
+| Precision | 0.91 |
+| Recall | 0.775 |
+| mAP@50 | 0.859 |
+| mAP@50-95 | 0.505 |
 
-| Metric        | Value |
-|--------------|-------|
-| Precision     | **0.91** |
-| Recall        | **0.775** |
-| mAP@50        | **0.859** |
-| mAP@50–95     | **0.505** |
+## Application Features
 
-### Performance Interpretation
-- **High Precision:** Very few false positives
-- **Good Recall:** Most potholes are detected
-- **Strong mAP@50:** Accurate bounding box localization
-- **Reliable generalization** on real-world road images
+- Upload road images for pothole detection.
+- Detect potholes using the trained YOLOv8 model.
+- Display bounding boxes and confidence scores.
+- Show the total number of detected potholes.
+- Download the processed output image.
 
----
+## Project Structure
 
-##  Inference Script
-
-The repository includes a **simple Python inference script** that:
-- Loads the trained YOLOv8 model
-- Accepts an input image
-- Runs pothole detection
-- Draws bounding boxes with confidence scores
-- Saves the output image
-
-This script is intended for **testing and evaluating the trained model**.
-
-##  Project Structure
-pothole-detection/
+```text
+Pothole-Detection-System/
 │
-├── predict.py # Inference script
-├── best.pt # Trained YOLOv8 model  
-├── input.jpg # Input image
-├── output.jpg # Output image (generated)
-├── requirements.txt # Python dependencies
-└── README.md # Project documentation
+├── app.py
+├── predict.py
+├── train.ipynb
+├── best.pt
+├── index.html
+├── output.jpg
+├── test.webp
+├── requirements.txt
+├── Readme.md
+└── .gitignore
+```
 
-##  Installation Guide
+## Installation
 
-### Clone the repository
+### 1. Clone the repository
 
-git clone https://github.com/your-username/pothole-detection.git
-cd pothole-detection
+```bash
+git clone https://github.com/gowthamigujarathi/Pothole-Detection-System.git
 
-### Create and activate a virtual environment (recommended)
+cd Pothole-Detection-System
+```
+
+### 2. Create a virtual environment
+
+```bash
 python -m venv venv
-source venv/bin/activate   # Linux / macOS
-venv\Scripts\activate      # Windows
+```
 
-### Install required dependencies
-bash
-Copy code
+Activate it:
+
+Windows:
+```bash
+venv\\Scripts\\activate
+```
+
+Linux/macOS:
+```bash
+source venv/bin/activate
+```
+
+### 3. Install dependencies
+
+```bash
 pip install -r requirements.txt
+```
 
-###  How to Run the Project
-1. Place your trained YOLOv8 model in the project directory:
-best.pt
+## Run the Application
 
-2. Add the image you want to test:
-input.jpg
+If the application is built using Streamlit:
 
-3. Run the inference script:
+```bash
+streamlit run app.py
+```
+
+## Run Prediction Script
+
+```bash
 python predict.py
+```
 
-4. The output image will be saved as:
-output.jpg
+## Future Enhancements
 
-### Output
-The system detects potholes and marks them using green bounding boxes along with confidence scores, allowing easy visual evaluation of the model's performance.
-
+- Real-time pothole detection using mobile cameras.
+- GPS-based pothole location mapping.
+- Integration with smart road monitoring systems.
+- Video-based pothole detection.
